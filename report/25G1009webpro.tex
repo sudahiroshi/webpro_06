@@ -1,0 +1,640 @@
+\documentclass[uplatex,dvipdfmx]{jsarticle}
+
+\usepackage[uplatex,deluxe]{otf} % UTF
+\usepackage[noalphabet]{pxchfon} % must be after otf package
+\usepackage{stix2} %欧文＆数式フォント
+\usepackage[fleqn,tbtags]{mathtools} % 数式関連 (w/ amsmath)
+\usepackage{hira-stix} % ヒラギノフォント＆STIX2 フォント代替定義（Warning回避）
+
+%\usepackage[dvipdfmx]{hyperref}%URL読み込み
+%\usepackage{pxjahyper}%参考文献の番号リンク
+
+\usepackage{here}%Hを使って図を一番上に表示
+\usepackage{fancybx}%枠で囲む際に使用(fancybx.styはその際に使うファイル)
+\usepackage{adjustbox}
+\usepackage{ascmac}
+\usepackage{url}
+\usepackage{multirow}  % 今回のエラーはこれが無いのが原因
+\usepackage{tabularx}  % 表の幅を自動調整するために必要
+\usepackage{float}     % [H] (固定配置) を使うために必要
+\begin{document}
+
+\title{Webアプリケーション仕様書}
+\author{25G1009 飯塚蓮}
+%\date{2024年XX月XX日}
+\maketitle
+Githubのリンク\url{https://github.com/iitsukaren/webpro_06}
+\section{この仕様書の概要}
+本仕様書はwebプログラミングの提出課題として指定された\textbf{一覧表示をベースにしたシステム3つ}についてのものである．
+3つのシステムはそれぞれ\textbf{軍用機一覧表示システム}・\textbf{軍艦一覧表示システム}・\textbf{高層建築物一覧表示システム}である．
+本仕様書は利用者用・管理者用・開発者用の３部構成となっており，利用者用・管理者用は戦闘機一覧表示システムのものとなっている．
+開発した3つのシステムは全てGithub上に公開しており，公開しているリンクを以下に示す．
+
+\section{利用者用仕様書}
+\subsection{概要・目的}
+概要として，利用者用仕様書では\textbf{軍用機一覧表示システム}の使い方について述べる．
+\textbf{軍用機一覧表示システム}では，主に世界に存在している軍用機の一覧及びその詳細な情報の閲覧を行うことができる．
+また一覧内にない軍用機の情報の追加や一覧内の軍用機情報の編集・削除を行うことができる．
+本当は他の一覧表示システムの使い方も述べるべきだが，使い方が似通っているため省略する．
+
+目的として，\textbf{軍用機一覧表示システム}の開き方やwebページがどのように遷移するか，どのような動作が行われるかなどの説明を行う．
+説明をする際は，webページ画像を記載する，記載した画像に枠を入れてどこの説明をしているか視覚的にわかりやすくする．
+この利用者用仕様書を通じてをパソコンに疎い人でも\textbf{軍用機一覧表示システム}を利用できる様にすることを目的とする．
+
+\subsection{使用できる主要機能}
+使用できる機能として以下の1・2・3・4つが存在し，箇条書きとして示す．
+
+\begin{itembox}[l]{主要機能}
+\begin{enumerate}
+  \item \textbf{データの一覧表示}:登録されている軍用機の一覧を示す．システムに入って最初のページに示されている．
+  \item \textbf{データの詳細表示}:登録されている軍用機の詳細を示す．一覧表示されたページ内の軍用機の型式・愛称を押すことで閲覧できるページに移動する．
+  \item \textbf{データの新規登録}:登録されていない軍用機を新しく追加することができる．
+  一覧表示ページ内の右下にある軍用機データの追加から新規登録ができるページに移動する．
+  \item \textbf{データの編集・削除}:登録されている軍用機の編集や削除を行える．各軍用機の詳細表示ページから編集・削除を行えるページに移動する．
+\end{enumerate}
+\end{itembox}
+
+\subsection{システムの使い方}
+はじめに軍用機一覧表示システムの開き方について説明する．
+まずシステムを開く際に入力しなければならないURL(文字列のようなもの)を入力する必要がある．
+入力する場所は図\ref{fig:1-1}に示された黄色の枠内である．
+また入力するURLは\textbf{http://localhost:8080}である．
+
+\begin{figure}[H]
+\begin{adjustbox}{center}
+\includegraphics[width=0.7\textwidth,clip]{./Figs/start.pdf}
+\end{adjustbox}
+\caption{\textgt{
+  軍用機一覧表示システムを開く際，リンクを書く場所を黄色の枠で示した図．
+}}
+\label{fig:1-1}
+\end{figure}
+
+入力すると図\ref{fig:1-2}に示した画面が表示され，ここで軍用機の一覧表示を行っている．
+主にID・軍用機の型式と愛称・軍用機の分類を表示している．
+軍用機の詳細な情報を知りたい場合は軍用機の型式と愛称を押す必要がある．
+一例としてF-14:Tomcatの詳細な情報を知りたい場合は図\ref{fig:1-2}内の黄色の枠で囲まれた文字列を押す必要がある．
+また一覧表示に存在しない軍用機について新規登録を行いたい場合は図\ref{fig:1-2}内の赤色の枠で囲まれた文字列を押す必要がある．
+
+\begin{figure}[H]
+\begin{adjustbox}{center}
+\includegraphics[width=0.7\textwidth,clip]{./Figs/index.png}
+\end{adjustbox}
+\caption{\textgt{
+  URLを入力すると表示されるデータの一覧表示画面．
+}}
+\label{fig:1-2}
+\end{figure}
+
+図\ref{fig:1-2}内の黄色の枠で囲まれた文字列を押すと軍用機の詳細な情報を記載したページに移動する．
+そのページには軍用機の画像・詳細な情報・編集ボタン・削除ボタン・一覧表示に戻るボタンが存在しており，一例として図\ref{fig:1-3}のようなページが表示される．
+図\ref{fig:1-3}下部にある空色の編集ボタンを押すと図\ref{fig:1-4}に示した編集ページへ移動し，
+赤色の削除ボタンを押すと図\ref{fig:1-5}に示した削除ページに移動する．
+また紫色の一覧表示に戻るボタンを押すと図\ref{fig:1-2}の一覧表示ページに戻ることができる．
+
+\begin{figure}[H]
+\begin{adjustbox}{center}
+\includegraphics[width=0.7\textwidth,clip]{./Figs/detail.png}
+\end{adjustbox}
+\caption{\textgt{
+  軍用機の詳細な情報を表示する画面．
+}}
+\label{fig:1-3}
+\end{figure}
+
+\begin{figure}[H]
+\begin{adjustbox}{center}
+\includegraphics[width=0.7\textwidth,clip]{./Figs/edit.png}
+\end{adjustbox}
+\caption{\textgt{
+  軍用機の情報を編集する画面．空色のボタンを押すと軍用機の情報が更新され図\ref{fig:1-2}の一覧表示画面に戻る．
+  また赤いボタンを押すと最初に表示された情報にリセットされる．
+}}
+\label{fig:1-4}
+\end{figure}
+
+\begin{figure}[H]
+\begin{adjustbox}{center}
+\includegraphics[width=0.7\textwidth,clip]{./Figs/delete.png}
+\end{adjustbox}
+\caption{\textgt{
+  軍用機の情報を削除する画面．赤いボタンを押すと軍用機の情報が削除され図\ref{fig:1-2}の一覧表示画面に戻る．
+}}
+\label{fig:1-5}
+\end{figure}
+
+図\ref{fig:1-2}内の赤色の枠で囲まれた文字列を押すと図\ref{fig:1-6}のようなページが表示される．
+このページでは軍用機の各情報を薄い灰色で示された例に従って記述することができ，記述し終わった後に空色のボタンを押すと軍用機の情報を登録することができる．
+画像を登録する場合，登録したい画像のファイル名を正確に記述し，登録したい画像を指定されたファイルに入れる必要がある．
+ただ登録したい画像を指定されたファイルに入れる作業は管理者側で行うため，利用者側で行う必要はなく，管理者がわかりやすい場所(デスクトップ画面など)に
+画像を置くだけで良い．
+
+また赤色のボタンを押すとそれまで入力した情報を削除し，リセットすることができる．
+なお薄い灰色の例に従わなくても情報を登録することができるが，統一感が失われるためおすすめはしない．
+
+\begin{figure}[H]
+\begin{adjustbox}{center}
+\includegraphics[width=0.7\textwidth,clip]{./Figs/sub.png}
+\end{adjustbox}
+\caption{\textgt{
+  軍用機の新規登録を行う画面．
+}}
+\label{fig:1-6}
+\end{figure}
+
+\section{管理者用仕様書}
+\subsection{概要・目的}
+概要について，管理者用仕様書では\textbf{軍用機一覧表示システム}の管理方法について述べる．
+\textbf{軍用機一覧表示システム}はnode.js上で動作するwebアプリケーションであり，militaryaircraft.jsで管理を行うことができる．
+なお\textbf{軍艦一覧表示システム}はwarship.jsで管理をし，\textbf{高層建築物一覧表示システム}はbuilding.jsで管理を行うが，
+\textbf{軍用機一覧表示システム}と管理方法はほぼ同様のため省略する．
+
+目的について，本仕様書だけで\textbf{軍用機一覧表示システム}の立ち上げ・管理・終了・エラー処理を行うことができることを目的とする．
+
+\subsection{システムの起動}
+はじめに\textbf{軍用機一覧表示システム}の起動を行う必要がある．
+システムの起動は以下の1・2・3・4の手順で行う．
+なおnode.jsが必要になるため，node.jsが手元のPCにインストールされていない場合は，公式のやり方に従ってインストールし実行環境を整える．
+
+\begin{itembox}[l]{システムの起動}
+\begin{enumerate}
+  \item ターミナルを開き git clone https://github.com/iitsukaren/webpro\_06.git を入力してシステムをダウンロードする．
+  \item ダウンロードしたフォルダに移動し npm install を行う．
+  \item node militaryaircraft.js を実行する．(\textbf{軍艦一覧表示システム}を起動する場合は warship.js ，
+  \textbf{高層建築物一覧表示システム}を起動する場合は building.js を実行する．)
+  \item ターミナル上に Example app listening on port 8080! が表示されていることを確認する．
+\end{enumerate}
+\end{itembox}
+
+\subsection{システムの管理}
+次にシステムの管理について，まずはデータの管理方法について述べる．
+本システムはデータベースを使用しない簡易的なものであるため，システムを終了すると初期から登録されているデータ以外は消滅してしまう．
+つまり利用者側から新規に登録されたデータが消滅してしまうことを意味しているため，システムに永続的にデータを残したい場合は管理者側でデータを
+データが格納されている変数に入れる必要がある．
+\textbf{軍用機一覧表示システム}ではmilitaryaircraft.js内の変数militaryaircraftでデータを管理している．
+利用者側で新規データが追加・更新・削除されるとターミナル上に変数militaryaircraftに入っているデータが全て表示されるため，
+必要に応じてmilitaryaircraft.js内の変数militaryaircraftに格納されたデータを変更する．
+追加・更新の場合は該当データをコピーした後，変数内でペーストすることで変更できる．
+削除の場合は削除されたデータの列を消せば良い．
+これらのデータ管理で利用者側で行われたデータの追加・更新・削除を永続的に反映できる．
+
+画像について，利用者側が軍用機の新規登録を行う際画像ファイルの名称しか登録できず，その状態では画像は表示されない．
+そのため管理者側で利用者が用意した画像を指定のファイルに入れ，画像を表示できるようにする必要がある．
+利用者側で用意された画像は，システム内のpublicファイル内に存在しているimageファイルに入れる必要があるため，
+そこにドラッグアンドドロップで入れる．
+この管理を行うことで，新規登録されたデータでも画像を表示することができる．
+
+IDについて，現状のシステムは利用者側でデータを登録した際，格納されている変数の要素数に1を足したIDを割り振っている．
+そのためデータを削除して新たなデータを登録するとIDが合わなくなる．
+これを修正するには登録するごとにすべてのデータにIDを割り振りし直す仕組みを導入する必要がある．
+しかし現状では未実装のため，手作業でIDを割り振り直す必要がある．
+IDは変数militaryaircraftに記録されているため，一度システムを終了しIDを割り振り直せば修正できる．
+
+\subsection{システムの終了とエラー処理}
+システムを終了する場合は，システムを起動して Example app listening on port 8080! 
+が表示されているターミナルでcontrolキーとcを押せば終了することができる．
+
+エラー処理について，接続を行えない場合はターミナルを確認して Example app listening on port 8080! が表示されているか確認する．
+また8080番ポート番号を他のアプリで使用していないか，URLが間違っていないかを確認する．
+詳細情報表示ページに置いて画像が正しく表示されない場合は画像ファイルが指定された場所にあるか，実際の画像ファイル名と登録した画像ファイル名に違いはないかを
+確認する．
+NoImageとなる場合は画像ファイル名が登録されていないため，画像ファイル名を登録する必要がある．
+\section{開発者用仕様書}
+\subsection{軍用機一覧表示システム}
+\subsubsection{概要と目的}
+概要について，\textbf{軍用機一覧表示システム}に表示させる軍用機のデータの種類と仕様を定義したものである．
+主にデータ構造・ページの遷移方法及び遷移ルート・各ページで使用するメゾット及びリソース名・使用するファイルの機能について定義する．
+
+目的について，仕様書を作成することで\textbf{軍用機一覧表示システム}を開発する際一貫性を持った開発を行えるようにする，後々見返した際にシステムの構造をわかりやすく
+することを目的とする．
+
+\subsubsection{データ構造}
+\textbf{軍用機一覧表示システム}ではデータベースを利用せず，militaryaircraft.jsの配列内にデータを格納して扱うようにする．
+配列は変数\textbf{militaryaircraft}で定義し，型としてletを使用する．
+配列は1次元配列として定義し，中に複数のキーとデータを入れた要素を複数入れることでデータを格納する．
+本システムではキーと対応するデータを要素内に7個用意し，要素は20個入れることとする．
+要素に入れるキーの名称と対応するデータの詳細についてまとめた表\ref{table:1-1}を以下に示す．
+
+\begin{table}[H]
+  \caption{変数\textbf{militaryaircraft}の要素内のキーの名称とキーに対応するデータの詳細}
+  \begin{adjustbox}{center}
+  \begin{tabular}{|c|c|c|}
+    \hline
+    キーの名称 &データの種類 &対応するデータの詳細\\
+    \hline
+    ID &数字 &データを管理する際に割り振る番号 \\
+    \hline
+    modelname &文字列 &軍用機の型式(+あれば愛称)を格納 \\
+    \hline
+    airclass &文字列 &軍用機の種類(戦闘機ならfighter)を格納 \\
+    \hline
+    manufacturer &文字列 &軍用機の設計・製造会社名を格納 \\
+    \hline
+    country &文字列 &軍用機の製造国名を格納 \\
+    \hline
+    startyear &文字列 &軍用機の運用開始年を格納 \\
+    \hline
+    image &文字列 &画像ファイル名を格納 \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+  \label{table:1-1}
+\end{table}
+
+\subsubsection{ページの遷移方法及び遷移ルート}
+ページのルートについて，図にして表したものを図\ref{page}に示す．
+矢印で繋がっており，矢印上にrenderやredirectが書かれていないものはリンクで移動することを示している．
+一方renderやredirectで書かれているものはリンクを使用せずに矢印上に書かれたものでページ遷移を行うことを示している．
+
+\begin{figure}[H]
+\begin{adjustbox}{center}
+\includegraphics[width=0.7\textwidth,clip]{./Figs/page.pdf}
+\end{adjustbox}
+\caption{\textgt{
+  \textbf{軍用機一覧表示システム}のページ遷移ルート．
+}}
+\label{page}
+\end{figure}
+
+システムを起動しURLを入力してアクセスするとデータの一覧表示を行うページから始まる．
+データの一覧表示から詳細表示に移動する際は，軍用機の型式を押すことでページ遷移を行うようにする．
+またデータの一覧表示からデータの追加に行く際は，一覧表示ページの右下に画面上に固定表示させたリンクを用いて移動できるようにする．
+なおデータの追加を行うhtmlファイルの名称がほか2つのシステムと異なる理由は，データの構造で使用するキーの名称及び個数を変更したためである．
+それ以外のページ遷移は，一番下に用意したリンクが埋め込まれたボタンを押すことで遷移するようにする．
+この際見分けがつくように，データの編集・更新・登録などデータを消さないものは青系統のボタンで遷移し，データの削除に関わるものは赤系統のボタンで遷移する
+ようにする．
+また一つ前のページに戻るボタンは紫系統のボタンで遷移できるようにする．
+
+renderやredirectを利用したページ遷移について，/createの場合はパブリックファイル内のaircraft\_new.htmlにredirectで遷移するようにし，その他は
+データの一覧表示ページに遷移するようにする．
+
+\subsubsection{各ページで使用するメゾット及びリソース名}
+各ページで使用するメゾット及びリソース名をまとめた表\ref{method}を以下に示す．
+
+\begin{table}[H]
+  \centering % adjustboxの代わりに標準的なセンタリングを使用
+  \caption{\textbf{軍用機一覧表示システム}で使用するメソッド名とリソース名}
+  \label{method}
+  % \textwidth でページの横幅いっぱいに広げ、Xで自動折り返しを指定
+  \begin{tabularx}{\textwidth}{|c|l|X|} 
+    \hline
+    使うメソッド & リソース名 & \multicolumn{1}{c|}{機能} \\ % 見出しだけ中央揃え
+    \hline
+    \multirow{5}{*}{GET} & / & データの一覧表示ページを表示 \\
+    \cline{2-3}
+     & /:number & numberにあったデータの詳細表示ページを表示 \\
+    \cline{2-3}
+     & /create & 新規データ登録を行うhtmlファイルにリダイレクト \\
+    \cline{2-3}
+     & /edit/:number & numberにあったデータの編集ページを表示 \\
+    \cline{2-3}
+     & /delete/:number & numberにあったデータの削除確認ページを表示 \\
+    \hline
+    \multirow{3}{*}{POST} & /update/:number & numberにあった編集ページで入力されたデータの情報で既存データを上書きし一覧表示ページにrender \\
+    \cline{2-3}
+     & /delete/:number & numberにあったデータを削除し一覧表示ページにリダイレクト \\
+    \cline{2-3}
+     & / & 新規データ登録を行うhtmlファイルで登録したデータをデータを入れる変数に追加し一覧表示ページにリダイレクト \\
+    \hline
+    - & /public/aircraft\_new.html & 新規データ登録を行う画面を表示 \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsubsection{使用するファイルの機能}
+使用するファイルをまとめた表\ref{file}を以下に示す．
+
+\begin{table}[H]
+  \caption{\textbf{軍用機一覧表示システム}で使用するファイルの名称とその機能}
+  \centering
+  \begin{tabularx}{\textwidth}{|c|X|}
+    \hline
+    ファイルの名称 &ファイルの機能\\
+    \hline
+    militaryaircraft.js &\textbf{軍用機一覧表示システム}を起動する際に使用するファイル．htmlファイルの配信，GETやPOSTを用いたリクエスト，変数内の配列で行うデータ管理などを行う． \\
+    \hline
+    aircraft.ejs &軍用機の一覧表示ページを表示するejsテンプレートファイル．配列状のデータをfor文で表示し，ID・型式・分類を表示．\\
+    \hline
+    aircraft\_detail.ejs &軍用機の詳細表示ページを表示するejsテンプレートファイル．:numberに対応した物の全てのデータを表示する． \\
+    \hline
+    aircraft\_edit.ejs &軍用機の編集ページを表示するejsテンプレートファイル．:numberに対応した物のデータを編集できる． \\
+    \hline
+    aircraft\_delete.ejs &軍用機の削除確認ページを表示するejsテンプレートファイル．:numberに対応した物のデータを削除できる． \\
+    \hline
+    aircraft\_new.html &軍用機の新規登録ページを表示するhtmlファイル．formを用いることで新規登録を行える． \\
+    \hline
+    public内のimageファイル &軍用機の詳細表示をする際にもちいる画像を格納するファイル． \\
+    \hline
+    publicのstyle内のairstyle.css & ページのデザインを決めるcssファイル． \\
+    \hline
+  \end{tabularx}
+  \label{file}
+\end{table}
+
+\subsection{軍艦一覧表示システム}
+\subsubsection{概要と目的}
+概要について，\textbf{軍艦一覧表示システム}に表示させる軍用機のデータの種類と仕様を定義したものである．
+主にデータ構造・ページの遷移方法及び遷移ルート・各ページで使用するメゾット及びリソース名・使用するファイルの機能について定義する．
+
+目的について，仕様書を作成することで\textbf{軍艦一覧表示システム}を開発する際一貫性を持った開発を行えるようにする，後々見返した際にシステムの構造をわかりやすく
+することを目的とする．
+
+\subsubsection{データ構造}
+\textbf{軍艦一覧表示システム}ではデータベースを利用せず，warship.jsの配列内にデータを格納して扱うようにする．
+配列は変数\textbf{warship}で定義し，型としてletを使用する．
+配列は1次元配列として定義し，中に複数のキーとデータを入れた要素を複数入れることでデータを格納する．
+本システムではキーと対応するデータを要素内に9個用意し，要素は6個入れることとする．
+要素に入れるキーの名称と対応するデータの詳細についてまとめた表\ref{table:2-1}を以下に示す．
+
+\begin{table}[H]
+  \caption{変数\textbf{warship}の要素内のキーの名称とキーに対応するデータの詳細}
+  \begin{adjustbox}{center}
+  \begin{tabular}{|c|c|c|}
+    \hline
+    キーの名称 &データの種類 &対応するデータの詳細\\
+    \hline
+    ID &数字 &データを管理する際に割り振る番号 \\
+    \hline
+    modelname &文字列 &軍艦の型・級名を格納 \\
+    \hline
+    shipclass &文字列 &軍艦の種類(ミサイル駆逐艦など)を格納 \\
+    \hline
+    country &文字列 &軍艦の製造国名を格納 \\
+    \hline
+    length &文字列 &軍艦の全長(メートル単位)を格納 \\
+    \hline
+    displacement &文字列 &軍艦の排水量(トン単位)を格納 \\
+    \hline
+    startyear &文字列 &軍艦の運用開始年を格納 \\
+    \hline
+    sister &文字列 &軍艦の建造数を格納 \\
+    \hline
+    image &文字列 &画像ファイル名を格納 \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+  \label{table:2-1}
+\end{table}
+
+\subsubsection{ページの遷移方法及び遷移ルート}
+ページのルートについて，図にして表したものを図\ref{page2}に示す．
+矢印で繋がっており，矢印上にrenderやredirectが書かれていないものはリンクで移動することを示している．
+一方renderやredirectで書かれているものはリンクを使用せずに矢印上に書かれたものでページ遷移を行うことを示している．
+
+\begin{figure}[H]
+\begin{adjustbox}{center}
+\includegraphics[width=0.7\textwidth,clip]{./Figs/page2.pdf}
+\end{adjustbox}
+\caption{\textgt{
+  \textbf{軍艦一覧表示システム}のページ遷移ルート．
+}}
+\label{page2}
+\end{figure}
+
+システムを起動しURLを入力してアクセスするとデータの一覧表示を行うページから始まる．
+データの一覧表示から詳細表示に移動する際は，軍艦の型・級名を押すことでページ遷移を行うようにする．
+またデータの一覧表示からデータの追加に行く際は，一覧表示ページの右下に画面上に固定表示させたリンクを用いて移動できるようにする．
+なおデータの追加を行うhtmlファイルの名称がほか2つのシステムと異なる理由は，データの構造で使用するキーの名称及び個数を変更したためである．
+それ以外のページ遷移は，一番下に用意したリンクが埋め込まれたボタンを押すことで遷移するようにする．
+この際見分けがつくように，データの編集・更新・登録などデータを消さないものは青系統のボタンで遷移し，データの削除に関わるものは赤系統のボタンで遷移する
+ようにする．
+また一つ前のページに戻るボタンは紫系統のボタンで遷移できるようにする．
+
+renderやredirectを利用したページ遷移について，/createの場合はパブリックファイル内のwarship\_new.htmlにredirectで遷移するようにし，その他は
+データの一覧表示ページに遷移するようにする．
+
+\subsubsection{各ページで使用するメゾット及びリソース名}
+各ページで使用するメゾット及びリソース名をまとめた表\ref{method2}を以下に示す．
+
+\begin{table}[H]
+  \centering % adjustboxの代わりに標準的なセンタリングを使用
+  \caption{\textbf{軍艦一覧表示システム}で使用するメソッド名とリソース名}
+  \label{method2}
+  % \textwidth でページの横幅いっぱいに広げ、Xで自動折り返しを指定
+  \begin{tabularx}{\textwidth}{|c|l|X|} 
+    \hline
+    使うメソッド & リソース名 & \multicolumn{1}{c|}{機能} \\ % 見出しだけ中央揃え
+    \hline
+    \multirow{5}{*}{GET} & / & データの一覧表示ページを表示 \\
+    \cline{2-3}
+     & /:number & numberにあったデータの詳細表示ページを表示 \\
+    \cline{2-3}
+     & /create & 新規データ登録を行うhtmlファイルにリダイレクト \\
+    \cline{2-3}
+     & /edit/:number & numberにあったデータの編集ページを表示 \\
+    \cline{2-3}
+     & /delete/:number & numberにあったデータの削除確認ページを表示 \\
+    \hline
+    \multirow{3}{*}{POST} & /update/:number & numberにあった編集ページで入力されたデータの情報で既存データを上書きし一覧表示ページにrender \\
+    \cline{2-3}
+     & /delete/:number & numberにあったデータを削除し一覧表示ページにリダイレクト \\
+    \cline{2-3}
+     & / & 新規データ登録を行うhtmlファイルで登録したデータをデータを入れる変数に追加し一覧表示ページにリダイレクト \\
+    \hline
+    - & /public/warship\_new.html & 新規データ登録を行う画面を表示 \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsubsection{使用するファイルの機能}
+使用するファイルをまとめた表\ref{file2}を以下に示す．
+
+\begin{table}[H]
+  \caption{\textbf{軍艦一覧表示システム}で使用するファイルの名称とその機能}
+  \centering
+  \begin{tabularx}{\textwidth}{|c|X|}
+    \hline
+    ファイルの名称 &ファイルの機能\\
+    \hline
+    warship.js &\textbf{軍艦一覧表示システム}を起動する際に使用するファイル．htmlファイルの配信，GETやPOSTを用いたリクエスト，変数内の配列で行うデータ管理などを行う． \\
+    \hline
+    warship.ejs &軍艦の一覧表示ページを表示するejsテンプレートファイル．配列状のデータをfor文で表示し，ID・型式・分類を表示．\\
+    \hline
+    warship\_detail.ejs &軍艦の詳細表示ページを表示するejsテンプレートファイル．:numberに対応した物の全てのデータを表示する． \\
+    \hline
+    warship\_edit.ejs &軍艦の編集ページを表示するejsテンプレートファイル．:numberに対応した物のデータを編集できる． \\
+    \hline
+    warship\_delete.ejs &軍艦の削除確認ページを表示するejsテンプレートファイル．:numberに対応した物のデータを削除できる． \\
+    \hline
+    warship\_new.html &軍艦の新規登録ページを表示するhtmlファイル．formを用いることで新規登録を行える． \\
+    \hline
+    public内のimageファイル &軍艦の詳細表示をする際にもちいる画像を格納するファイル． \\
+    \hline
+    publicのstyle内のshipstyle.css & ページのデザインを決めるcssファイル． \\
+    \hline
+  \end{tabularx}
+  \label{file2}
+\end{table}
+
+\subsection{高層建築物一覧表示システム}
+\subsubsection{概要と目的}
+概要について，\textbf{高層建築物一覧表示システム}に表示させる軍用機のデータの種類と仕様を定義したものである．
+主にデータ構造・ページの遷移方法及び遷移ルート・各ページで使用するメゾット及びリソース名・使用するファイルの機能について定義する．
+
+目的について，仕様書を作成することで\textbf{高層建築物一覧表示システム}を開発する際一貫性を持った開発を行えるようにする，後々見返した際にシステムの構造をわかりやすく
+することを目的とする．
+
+\subsubsection{データ構造}
+\textbf{軍用機一覧表示システム}ではデータベースを利用せず，building.jsの配列内にデータを格納して扱うようにする．
+配列は変数\textbf{building}で定義し，型としてletを使用する．
+配列は1次元配列として定義し，中に複数のキーとデータを入れた要素を複数入れることでデータを格納する．
+本システムではキーと対応するデータを要素内に8個用意し，要素は6個入れることとする．
+要素に入れるキーの名称と対応するデータの詳細についてまとめた表\ref{table:3-1}を以下に示す．
+
+\begin{table}[H]
+  \caption{変数\textbf{building}の要素内のキーの名称とキーに対応するデータの詳細}
+  \begin{adjustbox}{center}
+  \begin{tabular}{|c|c|c|}
+    \hline
+    キーの名称 &データの種類 &対応するデータの詳細\\
+    \hline
+    ID &数字 &データを管理する際に割り振る番号 \\
+    \hline
+    name &文字列 &高層建築物の名称を格納 \\
+    \hline
+    type &文字列 &高層建築物の種類を格納 \\
+    \hline
+    countrycity &文字列 &高層建築物の所在国・都市名を格納 \\
+    \hline
+    height &文字列 &高層建築物の高さ(メートル単位)を格納 \\
+    \hline
+    floorarea &文字列 &高層建築物の延べ床面積(平方メートル単位)を格納 \\
+    \hline
+    completion &文字列 &高層建築物の竣工年を格納 \\
+    \hline
+    image &文字列 &画像ファイル名を格納 \\
+    \hline
+  \end{tabular}
+  \end{adjustbox}
+  \label{table:3-1}
+\end{table}
+
+\subsubsection{ページの遷移方法及び遷移ルート}
+ページのルートについて，図にして表したものを図\ref{page3}に示す．
+矢印で繋がっており，矢印上にrenderやredirectが書かれていないものはリンクで移動することを示している．
+一方renderやredirectで書かれているものはリンクを使用せずに矢印上に書かれたものでページ遷移を行うことを示している．
+
+\begin{figure}[H]
+\begin{adjustbox}{center}
+\includegraphics[width=0.7\textwidth,clip]{./Figs/page3.pdf}
+\end{adjustbox}
+\caption{\textgt{
+  \textbf{高層建築物一覧表示システム}のページ遷移ルート．
+}}
+\label{page3}
+\end{figure}
+
+システムを起動しURLを入力してアクセスするとデータの一覧表示を行うページから始まる．
+データの一覧表示から詳細表示に移動する際は，高層建築物の名称を押すことでページ遷移を行うようにする．
+またデータの一覧表示からデータの追加に行く際は，一覧表示ページの右下に画面上に固定表示させたリンクを用いて移動できるようにする．
+なおデータの追加を行うhtmlファイルの名称がほか2つのシステムと異なる理由は，データの構造で使用するキーの名称及び個数を変更したためである．
+それ以外のページ遷移は，一番下に用意したリンクが埋め込まれたボタンを押すことで遷移するようにする．
+この際見分けがつくように，データの編集・更新・登録などデータを消さないものは青系統のボタンで遷移し，データの削除に関わるものは赤系統のボタンで遷移する
+ようにする．
+また一つ前のページに戻るボタンは紫系統のボタンで遷移できるようにする．
+
+renderやredirectを利用したページ遷移について，/createの場合はパブリックファイル内のwarship\_new.htmlにredirectで遷移するようにし，その他は
+データの一覧表示ページに遷移するようにする．
+
+\subsubsection{各ページで使用するメゾット及びリソース名}
+各ページで使用するメゾット及びリソース名をまとめた表\ref{method3}を以下に示す．
+
+\begin{table}[H]
+  \centering % adjustboxの代わりに標準的なセンタリングを使用
+  \caption{\textbf{高層建築物一覧表示システム}で使用するメソッド名とリソース名}
+  \label{method3}
+  % \textwidth でページの横幅いっぱいに広げ、Xで自動折り返しを指定
+  \begin{tabularx}{\textwidth}{|c|l|X|} 
+    \hline
+    使うメソッド & リソース名 & \multicolumn{1}{c|}{機能} \\ % 見出しだけ中央揃え
+    \hline
+    \multirow{5}{*}{GET} & / & データの一覧表示ページを表示 \\
+    \cline{2-3}
+     & /:number & numberにあったデータの詳細表示ページを表示 \\
+    \cline{2-3}
+     & /create & 新規データ登録を行うhtmlファイルにリダイレクト \\
+    \cline{2-3}
+     & /edit/:number & numberにあったデータの編集ページを表示 \\
+    \cline{2-3}
+     & /delete/:number & numberにあったデータの削除確認ページを表示 \\
+    \hline
+    \multirow{3}{*}{POST} & /update/:number & numberにあった編集ページで入力されたデータの情報で既存データを上書きし一覧表示ページにrender \\
+    \cline{2-3}
+     & /delete/:number & numberにあったデータを削除し一覧表示ページにリダイレクト \\
+    \cline{2-3}
+     & / & 新規データ登録を行うhtmlファイルで登録したデータをデータを入れる変数に追加し一覧表示ページにリダイレクト \\
+    \hline
+    - & /public/warship\_new.html & 新規データ登録を行う画面を表示 \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsubsection{使用するファイルの機能}
+使用するファイルをまとめた表\ref{file3}を以下に示す．
+
+\begin{table}[H]
+  \caption{\textbf{高層建築物一覧表示システム}で使用するファイルの名称とその機能}
+  \centering
+  \begin{tabularx}{\textwidth}{|c|X|}
+    \hline
+    ファイルの名称 &ファイルの機能\\
+    \hline
+    building.js &\textbf{高層建築物一覧表示システム}を起動する際に使用するファイル．htmlファイルの配信，GETやPOSTを用いたリクエスト，変数内の配列で行うデータ管理などを行う． \\
+    \hline
+    building.ejs &高層建築物の一覧表示ページを表示するejsテンプレートファイル．配列状のデータをfor文で表示し，ID・型式・分類を表示．\\
+    \hline
+    building\_detail.ejs &高層建築物の詳細表示ページを表示するejsテンプレートファイル．:numberに対応した物の全てのデータを表示する． \\
+    \hline
+    building\_edit.ejs &高層建築物の編集ページを表示するejsテンプレートファイル．:numberに対応した物のデータを編集できる． \\
+    \hline
+    building\_delete.ejs &高層建築物の削除確認ページを表示するejsテンプレートファイル．:numberに対応した物のデータを削除できる． \\
+    \hline
+    building\_new.html &高層建築物の新規登録ページを表示するhtmlファイル．formを用いることで新規登録を行える． \\
+    \hline
+    public内のimageファイル &高層建築物の詳細表示をする際にもちいる画像を格納するファイル． \\
+    \hline
+    publicのstyle内のbuildstyle.css & ページのデザインを決めるcssファイル． \\
+    \hline
+  \end{tabularx}
+  \label{file3}
+\end{table}
+
+\section{新しく用いた技術}
+\subsection{CSS}
+殺風景なウェブをかっこよく見せるために以下のcss構文を利用した．
+またcssを複数回書くことを避けるため，link rel="stylesheet" href="air(ship)(build)style.css"でどのファイルからでもcssファイル内の設定を引っ張って
+来れるようにした．
+\begin{itemize}
+  \item background-color:背景色を変更する．
+  \item text-align:文字を中央に寄せる．
+  \item font-size:文字の大きさを変える．
+  \item margin:周囲の余白の大きさを設定．
+  \item font-style:文字の字体を変更できる．
+  \item text-shadow:文字の後ろに色付きの影をつけられる．
+  \item color:文字の色を変えられる．
+  \item border:枠線の太さや線の種類，色を設定できる．
+  \item border-collapse:表のセル間の空白の有り無しを設定できる(collapseならなし，separateなら有り)．
+  \item border-spacing:表のセル間の空白の大きさを調整できる．
+  \item border-radius:枠線の端を丸くする．
+  \item overflow:はみ出した線を隠す．
+  \item padding:枠線からの空白を調整する．
+  \item text-decoration:リンク下部に線を入れるか調整(noneならなし，underlineなら有り)．
+  \item display:inline-block:transitionを使うために使用．横並びにしつつ大きさを調整できる．
+  \item transition:transform 0.3s ease:0.3秒かけて滑らかに変化させる．
+  \item transform:scale(1.2):1.2倍にtransition分時間をかけて拡大．
+  \item background-image:グラデーションを付ける際に使用．
+  \item position: fixed:画面上の位置を固定する．
+  \item bottom:下からの距離を決める．
+  \item right:右からの距離を決める．
+  \item justify-content:center:水平方向に中央揃え．
+  \item gap:display:flexで定めた要素同士の間隔を決める．
+  \item outline:formの青枠を消す(noneで消える)．
+  \item margin-top:上側余白を調整．
+  \item margin-bottom:下側余白を調整．
+\end{itemize}
+\subsection{画像を表示するimg}
+データの詳細表示で画像があったほうがわかりやすいと思ったため利用した．
+画像はimgを用いることで表示することができる．
+img内のsrcに画像の所在位置までのパスと画像ファイル名を記述することで，指定した画像を表示できる．
+またalt内に画像の説明を入れることで，画像が表示されない場合でもどのような画像か知ることができる．
+\end{document} 
